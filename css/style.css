@@ -388,42 +388,58 @@ body {
 }
 
 @media (max-width: 670px) {
+  /* Dropdown panel under the navbar */
   .navbar .nav-menu {
     position: fixed;
-    right: -100vw;
-    top: 4.5rem;
+    top: 80px;
+    left: 1rem;
+    right: 1rem;
     flex-direction: column;
-    width: calc(80% - 10px);
-    transition: 0.3s;
+    align-items: stretch;
+    padding: 0.5rem 1.25rem 1.25rem;
+    border-radius: 12px;
     box-shadow: var(--shadow);
-    padding: 2rem;
-    border-radius: 5px;
-    align-items: flex-start;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
-  .navbar .btn {
+  .navbar .nav-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .navbar .nav-menu li {
+    width: 100%;
+  }
+
+  .navbar .nav-menu .nav-link:not(.btn) {
+    display: block;
     margin: 0;
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+    text-align: center;
+    border-bottom: 1px solid var(--card-background);
+  }
+
+  .navbar .nav-menu .btn {
+    display: block;
+    width: 100%;
+    margin: 1rem 0 0;
+    text-align: center;
+  }
+
+  .navbar .nav-menu .theme-switch {
+    align-self: center;
     margin-top: 1rem;
   }
 
-  .nav-menu.active {
-    right: 20px;
-  }
-
-  .nav-menu .nav-link {
-    font-size: 0.9rem;
-    margin: 0 0.2rem;
-  }
-
-  .nav-menu li {
-    margin-bottom: 0.5rem;
-    width: 100%;
-  }
-
-  .nav-menu .btn {
-    width: 100%;
-    text-align: center;
-    margin-top: 0.5rem;
+  /* only one icon is visible per theme; drop the other so it centres */
+  html:not([data-theme="dark"]) .nav-menu .sun,
+  html[data-theme="dark"] .nav-menu .moon {
+    display: none;
   }
 
   .hamburger {
@@ -432,20 +448,16 @@ body {
     padding: 0.2rem 0.4rem;
   }
 
-  .hamburger.active {
-    border: 1px dotted gray;
-  }
-
   .hamburger.active .bar:nth-child(2) {
     opacity: 0;
   }
 
   .hamburger.active .bar:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
   }
 
   .hamburger.active .bar:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
   }
 }
 

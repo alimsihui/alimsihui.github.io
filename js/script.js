@@ -18,6 +18,17 @@ function closeMenu() {
   navMenu.classList.remove("active");
 }
 
+// Close the mobile menu when tapping anywhere outside it
+document.addEventListener("click", (e) => {
+  if (
+    navMenu.classList.contains("active") &&
+    !navMenu.contains(e.target) &&
+    !hamburger.contains(e.target)
+  ) {
+    closeMenu();
+  }
+});
+
 // Event Listeners: Handling toggle event
 const toggleSwitch = document.querySelector(
   '.theme-switch input[type="checkbox"]'
