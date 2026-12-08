@@ -5,8 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Primary Meta Tags -->
-    <title>Portfolio Template - Open source</title>
-    <meta name="title" content="Portfolio Template - Open source" />
+    <title>Amanda's Personal Site</title>
+    <meta name="title" content="Amanda's Personal Site" />
     <meta
       name="description"
       content="Build or customize your portfolio website using this super easy template. Free to use if you are a member of the community or a contributor to this project"
@@ -18,7 +18,7 @@
       property="og:url"
       content="https://github.com/CommunityPro/portfolio-html"
     />
-    <meta property="og:title" content="Portfolio Template - Open source" />
+    <meta property="og:title" content="Amanda's Personal Site" />
     <meta
       property="og:description"
       content="Build or customize your portfolio website using this super easy template. Free to use if you are a member of the community or a contributor to this project"
@@ -34,7 +34,7 @@
       property="twitter:url"
       content="https://github.com/CommunityPro/portfolio-html"
     />
-    <meta property="twitter:title" content="Portfolio Template - Open source" />
+    <meta property="twitter:title" content="Amanda's Personal Site" />
     <meta
       property="twitter:description"
       content="Build or customize your portfolio website using this super easy template. Free to use if you are a member of the community or a contributor to this project"
@@ -54,7 +54,7 @@
       rel="icon"
       type="image/png"
       sizes="16x16"
-      href="/assets/favicon/favicon-16x16.png"
+      href="assets/favicon/favicon-16x16.png"
     />
     <link
       rel="icon"
@@ -98,13 +98,15 @@
           </h1> -->
           <!-- Navbar links -->
           <ul class="nav-menu">
-            <li><a class="nav-link" href="#">CONTACT</a></li>
+            <li><a class="nav-link" id="contact-link" href="#connect-btn">CONTACT</a></li>
             <li><a class="nav-link" href="#projects">PROJECTS</a></li>
             <!-- <li><a class="nav-link" href="#">WORK HISTORY</a></li> -->
             <li>
               <a
                 class="nav-link btn btn-primary"
-                href="https://github.com/CommunityPro/portfolio-html"
+                id="resume-btn"
+                href="assets/Amanda-Lim-Resume.pdf"
+                target="_blank"
                 >RESUME <i class="fas fa-arrow-right"></i
               ></a>
             </li>
@@ -139,7 +141,7 @@
           <h2>I'm Amanda </h2>
 
           <p>
-            I'm a Product Manager with a passion for market research, UI/UX and data analytics.
+            I'm a Product Manager with a technical background. My skills include market research, UI/UX and data analytics.
           </p>
           <p>
             I graduated with a double degree in Business (Strategy major) and Information Systems (Digital Cloud Solutions major) from Singapore Management University (SMU).  
@@ -151,6 +153,7 @@
         <a
           href="https://www.linkedin.com/in/alimsihui/"
           class="btn btn-secondary"
+          id="connect-btn"
           target="_blank"
           >Connect With Me</a
         >
@@ -289,6 +292,29 @@
         <p>Copyright &copy; Communitypro <span id="datee"></span>, All rights reserved</p>
       </div>
     </footer>
+    <!-- Resume preview -->
+    <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-title" hidden>
+      <div class="resume-backdrop" data-close></div>
+      <div class="resume-panel">
+        <div class="resume-header">
+          <h3 id="resume-title">Resume</h3>
+          <div class="resume-actions">
+            <a class="btn btn-primary" href="assets/Amanda-Lim-Resume.pdf" download="Amanda Lim - Resume.pdf"
+              ><i class="fas fa-download"></i> Download</a
+            >
+            <button class="resume-close" type="button" aria-label="Close" data-close>
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <iframe class="resume-frame" title="Amanda Lim resume preview" loading="lazy"></iframe>
+        <p class="resume-fallback">
+          Preview isn't available on this device.
+          <a href="assets/Amanda-Lim-Resume.pdf" target="_blank">Open the PDF</a> or download it above.
+        </p>
+      </div>
+    </div>
+
     <script src="js/script.js"></script>
   </body>
 </html>

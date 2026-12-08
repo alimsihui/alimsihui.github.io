@@ -65,3 +65,47 @@ let myDate = document.querySelector("#datee");
 
 const yes = new Date().getFullYear();
 myDate.innerHTML = yes;
+
+// Contact: scroll to "Connect With Me" and make it pulse
+const contactLink = document.querySelector("#contact-link");
+const connectBtn = document.querySelector("#connect-btn");
+
+contactLink.addEventListener("click", (e) => {
+  e.preventDefault();
+  connectBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+  // restart the animation even if it's mid-pulse
+  connectBtn.classList.remove("pulse");
+  void connectBtn.offsetWidth;
+  connectBtn.classList.add("pulse");
+});
+
+connectBtn.addEventListener("animationend", () =>
+  connectBtn.classList.remove("pulse")
+);
+
+// Resume preview modal
+const resumeBtn = document.querySelector("#resume-btn");
+const resumeModal = document.querySelector("#resume-modal");
+const resumeFrame = resumeModal.querySelector(".resume-frame");
+
+function openResume(e) {
+  e.preventDefault();
+  if (!resumeFrame.src) {
+    resumeFrame.src = resumeBtn.getAttribute("href") + "#view=FitH";
+  }
+  resumeModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeResume() {
+  resumeModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+resumeBtn.addEventListener("click", openResume);
+resumeModal
+  .querySelectorAll("[data-close]")
+  .forEach((el) => el.addEventListener("click", closeResume));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !resumeModal.hidden) closeResume();
+});
